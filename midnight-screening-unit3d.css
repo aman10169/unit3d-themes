@@ -1,0 +1,702 @@
+/* ==========================================================================
+   UNIT3D — Midnight Screening Theme (External CSS Stylesheet)
+   Matches Antigravity, Obsidian, qBittorrent, The Lounge (v94), and Zen
+   --------------------------------------------------------------------------
+   Usage in UNIT3D:
+     Settings -> Style -> Theme: "Material design 3 dark"
+     Settings -> Style -> External CSS stylesheet: <HTTPS URL to this file>
+     (Leave "Standalone CSS stylesheet" blank so each tracker's native
+      main.scss layout stays intact across different UNIT3D versions/forks.)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     0. Midnight Screening Core Palette Tokens
+     ------------------------------------------------------------------------ */
+  --ms-frame: #080a10;
+  --ms-bar: #0f121a;
+  --ms-subbar: #11151e;
+  --ms-canvas: #131720;
+  --ms-input: #161c27;
+  --ms-card: #1a202d;
+  --ms-raised: #202736;
+  --ms-hover: #262f41;
+
+  --ms-text: #b2bbc9;
+  --ms-text-bright: #d2dae6;
+  --ms-text-dim: #8e9db3;
+  --ms-text-muted: #66748a;
+
+  --ms-accent: #ca9959;
+  --ms-accent-bright: #d4b172;
+  --ms-accent-deep: #a87b42;
+  --ms-accent-soft: rgba(202, 153, 89, 0.15);
+  --ms-accent-hover: rgba(202, 153, 89, 0.24);
+  --ms-accent-border: rgba(202, 153, 89, 0.42);
+  --ms-on-accent: #140f08;
+
+  --ms-link: #7ba6d6;
+  --ms-link-hover: #d4b172;
+
+  --ms-border: rgba(148, 163, 184, 0.14);
+  --ms-border-subtle: rgba(148, 163, 184, 0.09);
+  --ms-border-strong: rgba(148, 163, 184, 0.24);
+
+  --ms-success: #68b8aa;
+  --ms-warning: #cfa162;
+  --ms-error: #d1757b;
+  --ms-info: #7ba6d6;
+  --ms-lavender: #a68fd6;
+  --ms-rose: #d87a98;
+
+  --ms-shadow-sm: 0 4px 12px rgba(4, 6, 10, 0.32);
+  --ms-shadow-md: 0 8px 24px rgba(4, 6, 10, 0.42);
+  --ms-shadow-lg: 0 14px 36px rgba(4, 6, 10, 0.56);
+
+  /* ------------------------------------------------------------------------
+     1. Base & Typography
+     ------------------------------------------------------------------------ */
+  --body-bg: var(--ms-canvas);
+  --body-fg: var(--ms-text);
+  --text-color: var(--ms-text);
+  --scrollbar-color: rgba(148, 163, 184, 0.26);
+
+  /* ------------------------------------------------------------------------
+     2. Top Navigation & Secondary Navigation
+     ------------------------------------------------------------------------ */
+  --top-nav-bg: var(--ms-bar);
+  --top-nav-box-shadow: 0 4px 18px rgba(4, 6, 10, 0.45);
+  --top-nav-dropdown-fg: var(--ms-text-bright);
+  --top-nav-dropdown-hover-fg: var(--ms-accent-bright);
+  --top-nav-dropdown-hover-bg: var(--ms-accent-soft);
+  --top-nav-dropdown-hover-text-decoration: none;
+  --top-nav-dropdown-menu-bg: var(--ms-card);
+  --top-nav-dropdown-menu-border: 1px solid var(--ms-border-strong);
+  --top-nav-dropdown-menu-border-radius: 12px;
+  --top-nav-dropdown-menu-box-shadow: var(--ms-shadow-lg);
+  --top-nav-dropdown-menu-item-fg: var(--ms-text);
+  --top-nav-dropdown-menu-item-bg: transparent;
+  --top-nav-dropdown-menu-item-hover-fg: var(--ms-text-bright);
+  --top-nav-dropdown-menu-item-hover-bg: var(--ms-raised);
+  --top-nav-dropdown-menu-item-hover-text-decoration: none;
+  --top-nav-dropdown-menu-item-icon-fg: var(--ms-accent-bright);
+  --top-nav-dropdown-menu-item-icon-bg: var(--ms-raised);
+  --top-nav-ratio-bar-fg: var(--ms-text-dim);
+  --top-nav-icon-bar-icon-bg: var(--ms-card);
+  --top-nav-icon-bar-icon-fg: var(--ms-text);
+  --top-nav-icon-bar-icon-border-radius: 50%;
+  --top-nav-icon-bar-icon-hover-bg: var(--ms-raised);
+  --top-nav-icon-bar-icon-hover-fg: var(--ms-accent-bright);
+  --top-nav-stats-fg: var(--ms-text);
+  --top-nav-toggle-fg: var(--ms-text-bright);
+
+  --secondary-nav-bg: var(--ms-subbar);
+  --secondary-nav-box-shadow: 0 4px 14px rgba(4, 6, 10, 0.30);
+  --secondary-nav-tab-fg: var(--ms-text-dim);
+  --secondary-nav-tab-bg: inherit;
+  --secondary-nav-tab-active-text-decoration: underline var(--ms-accent) 2px;
+  --secondary-nav-tab-hover-fg: var(--ms-text-bright);
+  --secondary-nav-tab-hover-bg: transparent;
+  --secondary-nav-tab-hover-text-decoration: underline var(--ms-accent-bright) 2px;
+  --secondary-nav-tab-menu-bg: var(--ms-card);
+  --secondary-nav-tab-menu-fg: var(--ms-text);
+  --secondary-nav-tab-menu-border: 1px solid var(--ms-border-strong);
+  --secondary-nav-tab-menu-border-radius: 10px;
+  --secondary-nav-tab-menu-box-shadow: var(--ms-shadow-lg);
+
+  --breadcrumb-fg: var(--ms-accent-bright);
+  --breadcrumb-active-fg: var(--ms-text-bright);
+  --breadcrumb-hover-fg: var(--ms-accent);
+  --breadcrumb-inactive-text-decoration: none;
+
+  /* ------------------------------------------------------------------------
+     3. Quick Search & Compact Search
+     ------------------------------------------------------------------------ */
+  --quick-search-bg: var(--ms-input);
+  --quick-search-fg: var(--ms-text);
+  --quick-search-border: 1px solid var(--ms-border);
+  --quick-search-border-radius: 9999px;
+  --quick-search-box-shadow: inset 0 1px 2px rgba(4, 6, 10, 0.35);
+  --quick-search-selector-fg: var(--ms-text-dim);
+  --quick-search-selector-hover-bg: var(--ms-raised);
+  --quick-search-selector-hover-fg: var(--ms-text-bright);
+  --quick-search-selector-selected-bg: var(--ms-accent-soft);
+  --quick-search-selector-selected-fg: var(--ms-accent-bright);
+  --quick-search-result-bg: var(--ms-card);
+  --quick-search-result-fg: var(--ms-text);
+  --quick-search-result-hover-bg: var(--ms-raised);
+  --quick-search-result-hover-fg: var(--ms-text-bright);
+  --quick-search-result-image-border-radius: 6px;
+  --quick-search-result-year-fg: var(--ms-text-muted);
+  --quick-search-result-border: 1px solid var(--ms-border-subtle);
+
+  --compact-search-bg: var(--ms-card);
+  --compact-search-box-shadow: var(--ms-shadow-sm);
+  --compact-search-border-radius: 16px;
+  --compact-search-fg: var(--ms-text);
+  --compact-search-padding: 6px;
+
+  /* ------------------------------------------------------------------------
+     4. Panels, Cards, Dialogs, Fieldsets & Alerts
+     ------------------------------------------------------------------------ */
+  --panel-action-fg: var(--ms-text-dim);
+  --panel-border: 1px solid var(--ms-border);
+  --panel-bg: var(--ms-card);
+  --panel-fg: var(--ms-text);
+  --panel-body-border-radius: 14px;
+  --panel-box-shadow: var(--ms-shadow-sm);
+  --panel-border-radius: 14px;
+  --panel-head-bg: var(--ms-bar);
+  --panel-head-fg: var(--ms-text-bright);
+  --panel-head-border-radius: 14px;
+
+  --dialog-bg: var(--ms-card);
+  --dialog-border: 1px solid var(--ms-accent-border);
+  --dialog-border-radius: 16px;
+  --dialog-box-shadow: var(--ms-shadow-lg);
+  --dialog-fg: var(--ms-text);
+  --dialog-head-bg: var(--ms-bar);
+  --dialog-head-fg: var(--ms-text-bright);
+
+  --fieldset-bg: rgba(15, 18, 26, 0.35);
+  --fieldset-fg: var(--ms-text);
+  --fieldset-border-radius: 12px;
+  --fieldset-border: 1px solid var(--ms-border);
+
+  --legend-fg: var(--ms-accent-bright);
+  --legend-bg: transparent;
+  --legend-border: none;
+  --legend-border-radius: 0;
+
+  --alert-bg: var(--ms-bar);
+  --alert-fg: var(--ms-text);
+  --alert-gap-color: var(--ms-border);
+  --alert-gap-width: 1px;
+
+  --footer-bg: var(--ms-bar);
+  --footer-hr-fg: var(--ms-border);
+
+  /* ------------------------------------------------------------------------
+     5. Buttons & Form Controls
+     ------------------------------------------------------------------------ */
+  --button-filled-bg: var(--ms-accent);
+  --button-filled-border: 1px solid rgba(212, 177, 114, 0.35);
+  --button-filled-border-radius: 8px;
+  --button-filled-fg: var(--ms-on-accent);
+
+  --button-outlined-bg: transparent;
+  --button-outlined-border: 1px solid var(--ms-border-strong);
+  --button-outlined-border-radius: 8px;
+  --button-outlined-fg: var(--ms-text);
+
+  --button-text-bg: transparent;
+  --button-text-border: none;
+  --button-text-border-radius: 8px;
+  --button-text-fg: var(--ms-text);
+
+  --icon-button-bg: transparent;
+  --icon-button-border: none;
+  --icon-button-border-radius: 9999px;
+  --icon-button-fg: currentColor;
+
+  --icon-button-filled-bg: linear-gradient(135deg, #ca9959, #a87b42);
+  --icon-button-filled-fg: var(--ms-on-accent);
+  --icon-button-filled-border: none;
+
+  --input-text-border: 1px solid var(--ms-border-strong);
+  --input-text-border-active: 2px solid var(--ms-accent);
+  --input-text-border-error: 1px solid var(--ms-error);
+  --input-text-border-hover: 1px solid rgba(202, 153, 89, 0.55);
+  --input-text-border-radius: 10px;
+  --input-text-fg: var(--ms-text-bright);
+  --input-text-padding: 12px;
+  --input-text-padding-active: 11px;
+  --input-text-padding-hover: 12px;
+
+  --select-border: 1px solid var(--ms-border-strong);
+  --select-border-active: 2px solid var(--ms-accent);
+  --select-border-error: 1px solid var(--ms-error);
+  --select-border-hover: 1px solid rgba(202, 153, 89, 0.55);
+  --select-border-radius: 10px;
+  --select-fg: var(--ms-text-bright);
+  --select-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path fill='%23ca9959' d='M6 8l-1 1l5 5l5-5l-1-1l-4 4l-4-4z'/></svg>");
+  --select-padding: 11px 23px 11px 11px;
+  --select-padding-active: 10px 22px 10px 10px;
+  --select-padding-hover: 11px 23px 11px 11px;
+
+  --option-bg: var(--ms-card);
+  --option-fg: var(--ms-text-bright);
+
+  --textarea-border: 1px solid var(--ms-border-strong);
+  --textarea-border-active: 2px solid var(--ms-accent);
+  --textarea-border-error: 1px solid var(--ms-error);
+  --textarea-border-hover: 1px solid rgba(202, 153, 89, 0.55);
+  --textarea-border-radius: 10px;
+  --textarea-fg: var(--ms-text-bright);
+  --textarea-padding: 12px;
+  --textarea-padding-active: 11px;
+  --textarea-padding-hover: 12px;
+
+  --label-bg: var(--ms-card);
+  --label-fg: var(--ms-text-dim);
+  --label-fg-active: var(--ms-accent-bright);
+  --label-fg-error: var(--ms-error);
+  --label-fg-hover: var(--ms-text-bright);
+
+  /* ------------------------------------------------------------------------
+     6. Data Tables, Key-Value & Pagination
+     ------------------------------------------------------------------------ */
+  --data-table-border-radius: 14px;
+  --data-table-fg: var(--ms-text);
+  --data-table-th-bg: var(--ms-bar);
+  --data-table-thead-border: 1px solid var(--ms-border-strong);
+  --data-table-tr-border: 1px solid var(--ms-border-subtle);
+  --data-table-tr-even-bg: var(--ms-card);
+  --data-table-tr-odd-bg: #171d29;
+  --data-table-tr-hover-bg: var(--ms-raised);
+  --data-table-tfoot-border: 2px solid var(--ms-border-strong);
+
+  --key-value-border-radius: 0;
+  --key-value-even-bg: transparent;
+  --key-value-fg: inherit;
+  --key-value-odd-bg: rgba(15, 18, 26, 0.25);
+  --key-value-padding: 13px;
+
+  --paginate-bg: var(--ms-card);
+  --paginate-bg-hover: var(--ms-raised);
+  --paginate-bg-current: var(--ms-accent-soft);
+  --paginate-border-radius: 12px;
+  --paginate-fg: var(--ms-text);
+  --paginate-fg-disabled: var(--ms-text-muted);
+  --paginate-divider: var(--ms-border-strong);
+
+  --meter-fg: var(--ms-accent);
+  --meter-bg: var(--ms-input);
+
+  /* ------------------------------------------------------------------------
+     7. Torrents, Torrent Groups, MediaHub & Metadata
+     ------------------------------------------------------------------------ */
+  --torrent-card-bg: var(--ms-card);
+  --torrent-card-fg: var(--ms-text);
+  --torrent-card-border: 1px solid var(--ms-border);
+  --torrent-card-head-bg: var(--ms-bar);
+  --torrent-card-head-fg: var(--ms-text-bright);
+  --torrent-card-link-fg: var(--ms-text-bright);
+  --torrent-card-genre-fg: var(--ms-text-dim);
+
+  --torrent-group-bg: var(--ms-card);
+  --torrent-group-header-bg: var(--ms-bar);
+  --torrent-group-text: var(--ms-text);
+  --torrent-group-text-muted: var(--ms-text-dim);
+  --torrent-group-table-stripe-even: rgba(15, 18, 26, 0.38);
+  --torrent-group-table-stripe-odd: rgba(15, 18, 26, 0.16);
+  --torrent-group-hover-brightness-emphasis: 1.1;
+  --torrent-group-chip-border: var(--ms-border-strong);
+
+  --torrent-row-fg: var(--ms-text);
+  --torrent-row-visited-fg: var(--ms-lavender);
+  --torrent-row-sticky-bg: rgba(202, 153, 89, 0.08);
+  --torrent-row-sticky-fg: var(--ms-accent-bright);
+  --torrent-row-format-fg: var(--ms-text-dim);
+  --torrent-row-format-bg: transparent;
+  --torrent-row-buttons-fg: var(--ms-text-dim);
+  --torrent-row-seeders-fg: var(--ms-success);
+  --torrent-row-leechers-fg: var(--ms-error);
+  --torrent-row-completed-fg: var(--ms-info);
+  --torrent-row-comments-fg: #7bc48b;
+  --torrent-row-internal-fg: var(--ms-accent-bright);
+  --torrent-row-personal-fg: var(--ms-lavender);
+  --torrent-row-featured-fg: var(--ms-rose);
+  --torrent-row-freeleech-fg: #e0b46a;
+  --torrent-row-double-upload-fg: var(--ms-success);
+  --torrent-row-highspeed-fg: var(--ms-error);
+  --torrent-row-bumped-fg: var(--ms-warning);
+
+  --torrent-tag-fg: var(--ms-text-bright);
+  --torrent-tag-bg: var(--ms-raised);
+  --torrent-tag-hover-fg: var(--ms-accent-bright);
+  --torrent-tag-hover-bg: var(--ms-accent-soft);
+
+  --mediahub-card-bg: var(--ms-card);
+  --mediahub-card-fg: var(--ms-text);
+  --mediahub-card-hover-fg: var(--ms-text-bright);
+  --mediahub-card-border: 1px solid var(--ms-border);
+  --mediahub-card-border-radius: 14px;
+  --mediahub-card-box-shadow: var(--ms-shadow-sm);
+
+  --meta-backdrop-filter: brightness(26%) saturate(85%) blur(90px);
+  --meta-dropdown-backdrop-filter: brightness(1.1) blur(12px);
+  --meta-dropdown-bg: rgba(26, 32, 45, 0.85);
+  --meta-dropdown-backdrop-filter-hover: brightness(1.2) blur(12px);
+  --meta-dropdown-hover-bg: rgba(38, 47, 65, 0.92);
+  --meta-dropdown-fg: var(--ms-text);
+  --meta-dropdown-hover-fg: var(--ms-text-bright);
+  --meta-description-fg: var(--ms-text);
+  --meta-id-tag-fg: var(--ms-text-bright);
+  --meta-id-tag-bg: rgba(26, 32, 45, 0.65);
+  --meta-id-tag-hover-fg: var(--ms-accent-bright);
+  --meta-id-tag-hover-bg: var(--ms-accent-soft);
+  --meta-chips-heading-fg: var(--ms-text-dim);
+  --meta-chip-icon-fg: var(--ms-on-accent);
+  --meta-chip-icon-bg: var(--ms-accent);
+  --meta-chip-icon-hover-bg: var(--ms-accent-bright);
+  --meta-chip-name-fg: var(--ms-text-bright);
+  --meta-chip-value-fg: var(--ms-text-dim);
+  --meta-chip-value-hover-fg: var(--ms-accent-bright);
+  --meta-chip-backdrop-filter-hover: brightness(1.15) blur(10px);
+  --meta-chip-hover-bg: rgba(202, 153, 89, 0.14);
+  --meta-popup-bg: var(--ms-bar);
+  --meta-popup-fg: var(--ms-text);
+
+  --comparison-divider-fg: var(--ms-accent-bright);
+  --comparison-button-fg: var(--ms-text-bright);
+
+  /* ------------------------------------------------------------------------
+     8. Chatbox, Messages, Forums, Articles, BBCode & Notifications
+     ------------------------------------------------------------------------ */
+  --message-bubble-bg: var(--ms-raised);
+  --message-bubble-fg: var(--ms-text);
+  --message-bubble-border: 1px solid var(--ms-border);
+  --message-bubble-border-radius: 14px;
+  --message-bubble-box-shadow: none;
+  --message-bubble-avatar-border-radius: 50%;
+
+  --chatbox-message-bg: var(--ms-raised);
+  --chatbox-button-fg: var(--ms-text-dim);
+  --chatbox-button-hover-fg: var(--ms-accent-bright);
+  --chatbox-users-bg: var(--ms-bar);
+  --chatbox-tab-delete-fg: var(--ms-error);
+  --chatbox-tab-delete-bg: var(--ms-raised);
+
+  --bbcode-input-header-bg: var(--ms-bar);
+  --bbcode-input-body-bg: var(--ms-input);
+  --bbcode-input-border: 1px solid var(--ms-border-strong);
+  --bbcode-input-border-radius: 12px;
+  --bbcode-input-bg: var(--ms-input);
+
+  --bbcode-rendered-fg-default: var(--ms-text);
+  --bbcode-rendered-fg-muted: var(--ms-text-dim);
+  --bbcode-rendered-fg-subtle: var(--ms-text-muted);
+  --bbcode-rendered-canvas-default: transparent;
+  --bbcode-rendered-canvas-subtle: var(--ms-input);
+  --bbcode-rendered-border-default: var(--ms-border);
+  --bbcode-rendered-border-muted: var(--ms-border-subtle);
+  --bbcode-rendered-neutral-muted: rgba(148, 163, 184, 0.14);
+  --bbcode-rendered-accent-fg: var(--ms-link);
+  --bbcode-rendered-accent-emphasis: var(--ms-accent);
+  --bbcode-rendered-attention-subtle: var(--ms-accent-soft);
+  --bbcode-rendered-danger-fg: var(--ms-error);
+  --bbcode-rendered-quote-bg: rgba(15, 18, 26, 0.55);
+  --bbcode-rendered-quote-border: var(--ms-accent);
+
+  --article-card-bg: var(--ms-card);
+  --article-card-fg: var(--ms-text);
+  --article-card-head-fg: var(--ms-text-bright);
+  --article-card-time-fg: var(--ms-text-muted);
+  --article-box-shadow: var(--ms-shadow-sm);
+
+  --post-bg: var(--ms-card);
+  --post-fg: var(--ms-text);
+  --post-shadow: var(--ms-shadow-sm);
+  --post-head-fg: var(--ms-text-dim);
+  --post-head-bg: var(--ms-bar);
+  --post-toolbar-bg: var(--ms-bar);
+  --post-toolbar-fg: var(--ms-text-dim);
+  --post-toolbar-hover-bg: var(--ms-raised);
+  --post-toolbar-hover-fg: var(--ms-accent-bright);
+  --post-like-fg: var(--ms-success);
+  --post-dislike-fg: var(--ms-error);
+  --post-aside-bg: var(--ms-bar);
+  --post-aside-fg: var(--ms-text-dim);
+  --post-footer-fg: var(--ms-text-dim);
+
+  --subforum-listing-odd-bg: transparent;
+  --subforum-listing-even-bg: rgba(15, 18, 26, 0.25);
+  --subforum-listing-border: 1px solid var(--ms-border-subtle);
+
+  --notification-read: transparent;
+  --notification-unread: var(--ms-accent);
+
+  /* ------------------------------------------------------------------------
+     9. User Stats, Achievements, Playlists, Prizes & Donations
+     ------------------------------------------------------------------------ */
+  --user-stat-card-bg: var(--ms-card);
+  --user-stat-card-fg: var(--ms-text);
+  --user-stat-card-border: 1px solid var(--ms-border);
+  --user-stat-card-border-radius: 14px;
+  --user-stat-card-box-shadow: var(--ms-shadow-sm);
+
+  --achievement-fg: var(--ms-text);
+  --achievement-bg: var(--ms-card);
+  --achievement-box-shadow: var(--ms-shadow-sm);
+  --achievement-progress-bg: var(--ms-input);
+
+  --playlist-card-bg: var(--ms-card);
+  --playlist-card-border: 1px solid var(--ms-border);
+  --playlist-card-border-radius: 14px;
+  --playlist-card-box-shadow: var(--ms-shadow-sm);
+  --playlist-card-fg: var(--ms-text-bright);
+  --playlist-card-missing-image-bg: var(--ms-input);
+  --playlist-card-missing-image-fg: var(--ms-text-muted);
+
+  --prize-bg: var(--ms-card);
+  --prize-border-radius: 14px;
+  --prize-border: 1px solid var(--ms-border);
+  --prize-box-shadow: var(--ms-shadow-sm);
+  --prize-fg: var(--ms-text);
+  --prize-heading-fg: var(--ms-text-bright);
+  --prize-icon-primary-color: var(--ms-accent);
+  --prize-icon-secondary-color: var(--ms-text-bright);
+
+  --donation-chart-daily-bg: rgba(104, 184, 170, 0.22);
+  --donation-chart-daily-border: var(--ms-success);
+  --donation-chart-monthly-bg: rgba(202, 153, 89, 0.22);
+  --donation-chart-monthly-border: var(--ms-accent);
+  --donation-background-color: var(--ms-card);
+  --donation-border-color: var(--ms-border);
+  --donation-box-shadow-color: rgba(4, 6, 10, 0.4);
+  --donation-primary-text-color: var(--ms-text-bright);
+  --donation-secondary-text-color: var(--ms-text-dim);
+  --donation-price-days-color: var(--ms-accent-bright);
+
+  /* Galactic / legacy UNIT3D fork color variables */
+  --color-blue: var(--ms-info);
+  --color-dark-blue: #5278a8;
+  --color-light-blue: #9bc0e8;
+  --color-green: var(--ms-success);
+  --color-dark-green: #4b8f83;
+  --color-light-green: #8ad1c4;
+  --color-red: var(--ms-error);
+  --color-dark-red: #a8545a;
+  --color-light-red: #e3959a;
+  --color-yellow: var(--ms-accent-bright);
+  --color-light-yellow: #e6c994;
+  --color-light-orange: var(--ms-warning);
+  --color-purple: var(--ms-lavender);
+  --color-dark-purple: #816cb0;
+  --color-light-purple: #bfaee3;
+  --color-magenta: var(--ms-rose);
+  --color-dark-magenta: #ad5974;
+  --color-light-magenta: #e69eb5;
+  --color-bright-white: var(--ms-text-bright);
+}
+
+/* ==========================================================================
+   10. Ambient Surface Polish & Hardcoded MD3 Dark Overrides
+   ========================================================================== */
+
+html {
+  color-scheme: dark;
+  scrollbar-color: rgba(148, 163, 184, 0.28) var(--ms-bar);
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--ms-canvas);
+  background-image: radial-gradient(
+    ellipse 85% 40% at 18% 0%,
+    rgba(202, 153, 89, 0.065) 0%,
+    transparent 65%
+  );
+  background-attachment: fixed;
+  color: var(--ms-text);
+}
+
+::selection {
+  background: rgba(202, 153, 89, 0.28);
+  color: var(--ms-text-bright);
+}
+
+/* Links */
+a {
+  color: var(--ms-link);
+  transition: color 0.14s ease;
+}
+
+a:hover {
+  color: var(--ms-link-hover);
+}
+
+/* Native form checkboxes & radios (replaces browser-default blue) */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--ms-accent);
+}
+
+/* Top & secondary navigation hairlines */
+.top-nav {
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.secondary-nav {
+  border-bottom: 1px solid var(--ms-border-subtle);
+}
+
+.secondary-nav__tab--active,
+.nav-tabsV2 .nav-tabV2--active > a,
+.nav-tabsV2 .nav-tabV2 > a:hover {
+  color: var(--ms-accent-bright);
+}
+
+/* Panels & headings */
+.panelV2,
+.panel {
+  border: 1px solid var(--ms-border);
+  border-radius: var(--panel-border-radius);
+  overflow: hidden;
+}
+
+.panel__header,
+.panel__heading {
+  border-bottom: 1px solid var(--ms-border-subtle);
+}
+
+.panel__heading {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ms-text-bright);
+  padding: 13px 18px;
+}
+
+/* Inputs, selects, textareas */
+.form__text,
+.form__select,
+.form__textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+select,
+textarea {
+  background-color: var(--ms-input);
+  color: var(--ms-text-bright);
+}
+
+.form__text:focus,
+.form__select:focus,
+.form__textarea:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  background-color: #1c2331;
+  outline: none;
+}
+
+/* Filled buttons hover */
+.form__button--filled:hover,
+button.form__button--filled:hover {
+  background-color: var(--ms-accent-bright);
+  color: var(--ms-on-accent);
+}
+
+.form__button--outlined:hover,
+.form__button--text:hover {
+  background-color: var(--ms-raised);
+  border-color: var(--ms-accent-border);
+  color: var(--ms-text-bright);
+}
+
+/* Tables */
+.data-table th {
+  color: var(--ms-text-dim);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.data-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+/* Cards, posts, articles, torrent groups */
+.article-preview,
+.post,
+.torrent-search--grouped__result,
+.torrent-card,
+.user-card,
+.achievement {
+  border-radius: 14px;
+  border: 1px solid var(--ms-border);
+}
+
+/* Chatbox */
+.chatroom__whispers {
+  border-top: 1px solid var(--ms-border);
+}
+
+.chatbox-message {
+  border-radius: 14px;
+  border: 1px solid var(--ms-border-subtle);
+  padding: 4px 10px;
+  color: var(--ms-text);
+}
+
+.chatbox__chatroom {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+
+/* Comments */
+.comment,
+.comment__aside,
+.comment__toolbar {
+  background-color: var(--panel-bg);
+}
+
+.comment__list-item + .comment__list-item > .comment {
+  border-top: 1px solid var(--ms-border);
+}
+
+/* Metadata & muted text overrides (replaces hardcoded MD3 grays) */
+.meta__title {
+  color: var(--ms-text-bright);
+}
+
+.text-muted {
+  color: var(--ms-text-dim);
+}
+
+hr {
+  border-top: 1px solid var(--ms-border);
+}
+
+/* Pagination */
+.pagination__current {
+  color: var(--ms-accent-bright);
+  border: 1px solid var(--ms-accent-border);
+}
+
+.pagination__link:hover,
+a.pagination__next:hover,
+a.pagination__previous:hover {
+  color: var(--ms-text-bright);
+  border-color: var(--ms-accent-border);
+}
+
+/* Unread notification dot */
+.notification--unread::before {
+  background-color: var(--ms-accent);
+  box-shadow: 0 0 6px rgba(202, 153, 89, 0.55);
+}
+
+/* WebKit Scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ms-bar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+  border: 2px solid var(--ms-bar);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(202, 153, 89, 0.45);
+}
